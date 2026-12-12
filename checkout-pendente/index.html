@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout</title>
+<script>
+/* Roteador de checkout: todos os botões de compra do site passam por aqui.
+   Produto de US$ 37 e produto de US$ 67 vão para o checkout da Cakto. */
+(function () {
+  var LINK_37 = 'https://pay.cakto.com.br/dxxveya_1455178';
+  var LINK_67 = 'https://pay.cakto.com.br/3fnvks3_1453786';
+  var q = (location.search || '').toLowerCase();
+  var dest = null;
+  if (/ssb|bundle|bund/.test(q)) dest = LINK_67;                          // pacote (US$ 67)
+  else if (/ssofficial|soulmate-sketch|mar25-ss2/.test(q)) dest = LINK_37; // só o retrato (US$ 37)
+  if (dest) location.replace(dest);
+})();
+</script>
+<style>body{font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;background:#faf7f2;color:#333;text-align:center}div{max-width:420px;padding:24px}a{color:#7a4fb5}</style></head>
+<body><div><h1>Checkout em configuração</h1><p>O pagamento ainda não foi configurado neste site.</p><p><a href="javascript:history.back()">&larr; Voltar</a></p></div></body></html>

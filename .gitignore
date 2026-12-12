@@ -1,0 +1,6 @@
+.claude/
+api/
+server.py
+*.bak
+.env*
+node_modules/

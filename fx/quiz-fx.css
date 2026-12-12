@@ -1,0 +1,59 @@
+/* Camada de interação do quiz: só visual, não altera a lógica. */
+@keyframes fxPop { from{opacity:1} to{opacity:1} }
+@keyframes fxGlow { 0%{box-shadow:0 0 0 0 rgba(167,139,250,.55)} 100%{box-shadow:0 0 0 14px rgba(167,139,250,0)} }
+@keyframes fxShimmer { 0%{transform:translateX(-120%)} 100%{transform:translateX(220%)} }
+@keyframes fxRow { from{opacity:.6} to{opacity:1} }
+@keyframes fxSpin { to{transform:rotate(360deg)} }
+@keyframes fxPulse { 0%,100%{transform:scale(1);opacity:.9} 50%{transform:scale(1.07);opacity:1} }
+@keyframes fxFade { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+@keyframes fxCheck { from{opacity:0} to{opacity:1} }
+
+/* resposta escolhida */
+button.fx-picked { animation: fxPop .32s ease-out forwards, fxGlow .6s ease-out; }
+.fx-dim { opacity:.38 !important; transition:opacity .25s ease; }
+
+/* feedback ao tocar em qualquer botão do quiz */
+#root button { transition: transform .12s ease, box-shadow .2s ease, background-color .2s ease, opacity .25s ease; }
+@media (hover:hover) { #root button:hover { filter:brightness(1.08); } }
+
+/* barra de progresso do loader: brilho que corre */
+.fx-bar-shine { position:absolute; inset:0; overflow:hidden; border-radius:inherit; pointer-events:none; }
+.fx-bar-shine::after { content:""; position:absolute; top:0; bottom:0; width:40%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+  animation: fxShimmer 1.6s ease-in-out infinite; }
+
+/* painel de análise */
+#fx-analysis { margin-top:22px; text-align:left; }
+#fx-analysis .fx-status { text-align:center; font-size:14px; color:rgba(255,255,255,.7); min-height:20px; margin-bottom:14px; }
+#fx-analysis .fx-status span { display:inline-block; animation: fxFade .45s ease both; }
+#fx-analysis .fx-row { display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:14px;
+  background:rgba(255,255,255,.06); margin-top:8px; font-size:14.5px; line-height:1.3;
+  opacity:.45; transition:opacity .4s ease, background-color .4s ease; }
+#fx-analysis .fx-row.fx-active { opacity:1; background:rgba(167,139,250,.14); animation: fxRow .4s ease both; }
+#fx-analysis .fx-row.fx-done { opacity:.92; }
+#fx-analysis .fx-ico { width:20px; height:20px; border-radius:999px; flex:none; display:flex; align-items:center; justify-content:center;
+  background:rgba(255,255,255,.14); }
+#fx-analysis .fx-active .fx-ico { background:transparent; border:2.5px solid rgba(255,255,255,.25); border-top-color:#c4b5fd;
+  animation: fxSpin .8s linear infinite; }
+#fx-analysis .fx-done .fx-ico { background:#a78bfa; border:0; animation: fxCheck .35s ease both; }
+#fx-analysis .fx-done .fx-ico::after { content:""; width:5px; height:9px; border:solid #14101f; border-width:0 2.2px 2.2px 0;
+  transform:rotate(45deg) translate(-1px,-1px); }
+.fx-orb { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  button.fx-picked, .fx-orb, .fx-bar-shine::after, #fx-analysis .fx-row.fx-active { animation:none !important; }
+}
+
+/* tela "Preparando tudo" */
+#fx-save { margin:18px 0 4px; }
+#fx-save .fx-track { height:8px; border-radius:99px; background:rgba(255,255,255,.1); overflow:hidden; position:relative; }
+#fx-save .fx-fill { height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#7c3aed,#f5c542); transition:width 1.6s cubic-bezier(.3,.7,.3,1); position:relative; overflow:hidden; }
+#fx-save .fx-fill::after { content:""; position:absolute; top:0; bottom:0; width:40%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent); animation: fxShimmer 1.4s ease-in-out infinite; }
+#fx-save .fx-msg { text-align:center; margin-top:12px; font-size:14px; color:rgba(255,255,255,.72); min-height:20px; }
+#fx-save .fx-msg span { display:inline-block; animation: fxFade .45s ease both; }
+#fx-save .fx-msg i { margin-left:1px; display:inline-block; min-width:1.2em; text-align:left; }
+.fx-dots::after { content:""; animation: fxDots 1.2s steps(4,end) infinite; }
+@keyframes fxDots { 0%{content:""} 25%{content:"."} 50%{content:".."} 75%{content:"..."} }
+[data-testid="quiz-saving-rows"] > div { transition: opacity .5s ease, transform .5s ease, box-shadow .5s ease; }
+[data-testid="quiz-saving-rows"] > div.fx-now { box-shadow:0 0 0 1.5px rgba(167,139,250,.55), 0 6px 18px rgba(124,58,237,.25); }
+[data-testid="quiz-saving-rows"] > div.fx-just { animation: fxRow .5s ease both; }

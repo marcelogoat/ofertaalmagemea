@@ -1,0 +1,1 @@
+import{j as t}from"./index-4lc-8LkI.js";import{E as r}from"./EmailSketchSalePage-DalSGkcP.js";import"./icons-E22g7mgQ.js";/* empty css                */import"./proxy-BfJXLRd8.js";function p(){return t.jsx(r,{})}export{p as default};

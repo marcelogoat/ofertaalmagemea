@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+// MODO SO FRONT: nenhuma chamada /api/* chega a um servidor; tudo responde localmente.
+(function () {
+  var STATIC = {
+    '/api/flow-weights': {weights:{quiz:100},splitEpoch:10},
+    '/api/squeeze-variant': {variant:'new'},
+    '/api/quiz/settings': {hisAge:true,readingAnswers:true,expressionCue:false,emailPrefill:false},
+    '/api/quiz-email-capture': {capture:'off'}
+  };
+  function isApi(u){ try { var x=new URL(u,location.href); return x.origin===location.origin && x.pathname.indexOf('/api/')===0 ? x.pathname : null; } catch(e){ return null; } }
+  function body(p){ return STATIC[p] || {ok:true,success:true}; }
+  // bloqueia pixels/scripts de terceiros (Meta etc.) e envios para fora
+  var noop=function(){}; var f=function(){}; f.queue=[];f.loaded=true;f.version='2.0';f.push=f;f.callMethod=noop;
+  window.fbq=f; window._fbq=f;
+  function bad(u){ try{ var x=new URL(u,location.href); return x.origin!==location.origin && !/^(fonts\.googleapis\.com|fonts\.gstatic\.com|api\.country\.is)$/.test(x.hostname); }catch(e){return false;} }
+  [[HTMLScriptElement,'src'],[HTMLImageElement,'src'],[HTMLIFrameElement,'src']].forEach(function(p){
+    var d=Object.getOwnPropertyDescriptor(p[0].prototype,p[1]); if(!d||!d.set) return;
+    Object.defineProperty(p[0].prototype,p[1],{get:d.get,set:function(v){ if(bad(v)) return; d.set.call(this,v); },configurable:true});
+  });
+  var _sa=Element.prototype.setAttribute;
+  Element.prototype.setAttribute=function(n,v){ if(n==='src'&&/^(SCRIPT|IMG|IFRAME)$/.test(this.tagName)&&bad(v)) return; return _sa.apply(this,arguments); };
+  var _fetch=window.fetch;
+  window.fetch=function(input,init){
+    var u=typeof input==='string'?input:(input&&input.url);
+    var p=isApi(u);
+    if(p){ return Promise.resolve(new Response(JSON.stringify(body(p)),{status:200,headers:{'Content-Type':'application/json'}})); }
+    if(u&&bad(u)){ return Promise.resolve(new Response('{}',{status:200})); }
+    return _fetch.apply(this,arguments);
+  };
+  var _beacon=navigator.sendBeacon&&navigator.sendBeacon.bind(navigator);
+  navigator.sendBeacon=function(u,d){ if(isApi(u)) return true; return _beacon?_beacon(u,d):false; };
+  var XO=XMLHttpRequest.prototype.open, XS=XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open=function(m,u){ this.__p=isApi(u); return XO.apply(this,arguments); };
+  XMLHttpRequest.prototype.send=function(){
+    if(this.__p){ var x=this,t=JSON.stringify(body(x.__p));
+      Object.defineProperty(x,'readyState',{value:4});Object.defineProperty(x,'status',{value:200});
+      Object.defineProperty(x,'responseText',{value:t});Object.defineProperty(x,'response',{value:t});
+      setTimeout(function(){ x.onreadystatechange&&x.onreadystatechange(); x.onload&&x.onload(); x.dispatchEvent(new Event('load')); },0); return; }
+    return XS.apply(this,arguments);
+  };
+})();
+</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Tina Aldea" />
+    <title>Tina Aldea — Psychic & Soulmate Sketch Artist</title>
+    <meta name="description" content="Tina Aldea is a psychic and soulmate sketch artist trusted by 43,000+ clients worldwide. Get a hand-drawn sketch and reading of the soul who is meant for you." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tina Aldea — Psychic & Soulmate Sketch Artist" />
+    <meta property="og:description" content="Hand-drawn soulmate sketches and personalized psychic readings from Tina Aldea. Trusted by 43,000+ clients worldwide." />
+    <meta property="og:image" content="/images/landings/tina-circle.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Merriweather:wght@300;400;700;900&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+    // A personal email link carries portal access. External JavaScript can
+    // read its full URL, so decide before loading any tracking script. Keep
+    // only a boolean here; buyer lookup still reads the unchanged URL.
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var privatePath = /^\/(portal|inner-circle)(\/|$)/i.test(window.location.pathname);
+      var tarotWish = /^\/tarot-wish-ritual-landing\/?$/i.test(window.location.pathname);
+      window.__tinaExternalScriptsAllowed = !privatePath && !tarotWish && !params.has('p') && !params.has('token');
+    })();
+    </script>
+    <script src="/i18n/engine.js"></script>
+    <link rel="stylesheet" href="/fx/quiz-fx.css">
+    <script src="/fx/quiz-fx.js" defer></script>
+    <script>window.webkit=window.webkit||{messageHandlers:{}};</script>
+    <script type="module" crossorigin src="/assets/index-4lc-8LkI.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/icons-E22g7mgQ.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DCGA-3_-.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

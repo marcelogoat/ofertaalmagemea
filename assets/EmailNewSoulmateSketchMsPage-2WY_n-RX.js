@@ -1,0 +1,1 @@
+import{j as t}from"./index-4lc-8LkI.js";import{L as r}from"./Landing-BmPMXKOS.js";import{d as o}from"./newSoulmateSketchData-asM23_bf.js";import"./icons-E22g7mgQ.js";/* empty css                */function n(){return t.jsx(r,{data:o,forcedInterest:"men"})}export{n as default};

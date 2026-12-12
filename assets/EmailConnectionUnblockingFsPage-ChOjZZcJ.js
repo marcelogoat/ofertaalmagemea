@@ -1,0 +1,1 @@
+import{j as o}from"./index-4lc-8LkI.js";import{L as t}from"./Landing-BmPMXKOS.js";import{d as r}from"./connectionUnblockingData-BVshCtN8.js";import"./icons-E22g7mgQ.js";/* empty css                */function s(){return o.jsx(t,{data:r,forcedInterest:"women"})}export{s as default};

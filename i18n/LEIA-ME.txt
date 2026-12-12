@@ -1,0 +1,8 @@
+Tradução por país (quiz + oferta)
+
+- engine.js  : descobre o idioma e troca os textos. Ordem: ?lang=xx > escolha do visitante (seletor removido) > país pelo IP > idioma do navegador.
+- pt.js es.js fr.js de.js it.js : textos escritos à mão. Cada linha é  'texto em inglês': 'texto no idioma'.
+  Marcadores: {he} {him} {his} {man} {men} = ele/ela etc.; {Name} nome; {Sign} signo; {*} trecho variável; ‹masculino|feminino› escolhe pelo gênero.
+- Para ajustar uma frase, edite a linha no arquivo do idioma e recarregue (Ctrl+Shift+R).
+- Para achar o que falta traduzir, no console do navegador:  __i18n.missing()
+- O país é consultado em https://api.country.is/ (recebe o IP do visitante). Para desligar, apague a chamada fetch(GEO_URL...) em engine.js.

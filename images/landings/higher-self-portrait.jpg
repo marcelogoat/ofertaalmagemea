@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="manifest" href="/api/manifest.json" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Tina Aldea" />
+    <title>Tina Aldea — Psychic & Soulmate Sketch Artist</title>
+    <meta name="description" content="Tina Aldea is a psychic and soulmate sketch artist trusted by 43,000+ clients worldwide. Get a hand-drawn sketch and reading of the soul who is meant for you." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tina Aldea — Psychic & Soulmate Sketch Artist" />
+    <meta property="og:description" content="Hand-drawn soulmate sketches and personalized psychic readings from Tina Aldea. Trusted by 43,000+ clients worldwide." />
+    <meta property="og:image" content="/images/landings/tina-circle.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Merriweather:wght@300;400;700;900&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+    // A personal email link carries portal access. External JavaScript can
+    // read its full URL, so decide before loading any tracking script. Keep
+    // only a boolean here; buyer lookup still reads the unchanged URL.
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var privatePath = /^\/(portal|inner-circle)(\/|$)/i.test(window.location.pathname);
+      var tarotWish = /^\/tarot-wish-ritual-landing\/?$/i.test(window.location.pathname);
+      window.__tinaExternalScriptsAllowed = !privatePath && !tarotWish && !params.has('p') && !params.has('token');
+    })();
+    </script>
+    <script>window.webkit=window.webkit||{messageHandlers:{}};</script>
+    <script>window.clickbank = { vendor: "tinapsc" };</script>
+    <script id="tina-clickbank-loader">
+    if (window.__tinaExternalScriptsAllowed === true) {
+      var hopScript = document.createElement('script');
+      hopScript.src = 'https://scripts.clickbank.net/hop.min.js';
+      hopScript.async = false;
+      hopScript.defer = true;
+      document.head.appendChild(hopScript);
+    }
+    </script>
+    <script>
+    if (window.__tinaExternalScriptsAllowed === true && window.location.hostname.includes('tinaaldea-official.com')) {
+      !(function (e, n, t, i, p, a, s) {
+        e[i] ||
+          (((p = e[i] =
+            function () {
+              p.process ? p.process.apply(p, arguments) : p.queue.push(arguments);
+            }).queue = []),
+          (p.t = +new Date()),
+          ((a = n.createElement(t)).async = 1),
+          (a.src = 'https://static.newsbreak.com/business/tracking/nbpixel.js?t=' + 864e5 * Math.ceil(new Date() / 864e5)),
+          (s = n.getElementsByTagName(t)[0]).parentNode.insertBefore(a, s));
+      })(window, document, 'script', 'nbpix'),
+        nbpix('init', 'ID-2035732696896667650'),
+        nbpix('event', 'pageload');
+    }
+    </script>
+    <script type="module" crossorigin src="/assets/index-4lc-8LkI.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/icons-E22g7mgQ.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DCGA-3_-.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
